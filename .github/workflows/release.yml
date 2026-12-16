@@ -1,0 +1,87 @@
+name: Release
+
+# Push a tag like v0.2.0 to build the Windows installers and publish a draft release.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      # Optional secrets. Without them the installers are built unsigned and auto-update stays off.
+      #   WINDOWS_CERTIFICATE            base64 of a code-signing .pfx
+      #   WINDOWS_CERTIFICATE_PASSWORD   its password
+      #   TAURI_SIGNING_PRIVATE_KEY      from `npx tauri signer generate` (signs update packages)
+      #   TAURI_SIGNING_PRIVATE_KEY_PASSWORD
+      # and the repository variable UPDATER_PUBKEY (the matching public key).
+      WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE }}
+      WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+      TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+      TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+      UPDATER_PUBKEY: ${{ vars.UPDATER_PUBKEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            apps/phone/package-lock.json
+            apps/desktop/package-lock.json
+      - run: |
+          npm ci --prefix apps/phone
+          npm ci --prefix apps/desktop
+
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      # Release-only settings are merged into tauri.conf.json at build time, so the repository
+      # itself holds no machine or account details: the update feed points at whichever GitHub
+      # repository runs this workflow.
+      - name: Release configuration
+        shell: pwsh
+        run: |
+          $conf = @{ bundle = @{ windows = @{} } }
+          if ($env:WINDOWS_CERTIFICATE) {
+            $pfx = Join-Path $env:RUNNER_TEMP "sign.pfx"
+            [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:WINDOWS_CERTIFICATE))
+            $pass = ConvertTo-SecureString $env:WINDOWS_CERTIFICATE_PASSWORD -AsPlainText -Force
+            $cert = Import-PfxCertificate -FilePath $pfx -CertStoreLocation Cert:\CurrentUser\My -Password $pass
+            Remove-Item $pfx
+            $conf.bundle.windows.certificateThumbprint = $cert.Thumbprint
+            $conf.bundle.windows.digestAlgorithm = "sha256"
+            $conf.bundle.windows.timestampUrl = "http://timestamp.digicert.com"
+            Write-Host "Installers will be signed."
+          } else {
+            Write-Host "::warning::No WINDOWS_CERTIFICATE secret: installers are unsigned (Windows SmartScreen will warn)."
+          }
+          if ($env:TAURI_SIGNING_PRIVATE_KEY -and $env:UPDATER_PUBKEY) {
+            $conf.bundle.createUpdaterArtifacts = $true
+            $conf.plugins = @{ updater = @{
+              pubkey = $env:UPDATER_PUBKEY
+              endpoints = @("https://github.com/${{ github.repository }}/releases/latest/download/latest.json")
+              windows = @{ installMode = "passive" }
+            } }
+            Write-Host "Auto-update is on."
+          } else {
+            Write-Host "::warning::No updater key: this release will not offer itself as an update."
+          }
+          $conf | ConvertTo-Json -Depth 10 | Set-Content -Encoding utf8 apps/desktop/src-tauri/tauri.release.json
+
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: apps/desktop
+          args: --config src-tauri/tauri.release.json
+          tagName: ${{ github.ref_name }}
+          releaseName: Stream Deck Mobile ${{ github.ref_name }}
+          releaseBody: See CHANGELOG.md for what changed. Download the `-setup.exe` file below.
+          releaseDraft: true
+          includeUpdaterJson: true

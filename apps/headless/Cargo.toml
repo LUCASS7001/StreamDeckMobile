@@ -1,0 +1,28 @@
+[package]
+name = "sdm-headless"
+description = "Stream Deck Mobile without a window: for servers, development and testing"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "sdm-headless"
+path = "src/main.rs"
+
+[dependencies]
+serde_json.workspace = true
+sdm-core.workspace = true
+sdm-actions.workspace = true
+sdm-tailscale.workspace = true
+sdm-discovery.workspace = true
+sdm-server.workspace = true
+sdm-obs.workspace = true
+sdm-live.workspace = true
+tokio.workspace = true
+axum.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[lints]
+workspace = true

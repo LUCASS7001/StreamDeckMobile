@@ -1,0 +1,32 @@
+[package]
+name = "sdm-server"
+description = "Stream Deck Mobile: the HTTPS + WebSocket server bound to the Tailscale interface"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+sdm-core.workspace = true
+sdm-actions.workspace = true
+sdm-tailscale.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+tokio.workspace = true
+axum.workspace = true
+axum-server.workspace = true
+rustls.workspace = true
+rust-embed.workspace = true
+mime_guess.workspace = true
+notify.workspace = true
+futures-util.workspace = true
+dirs.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio-tungstenite = "0.26"
+
+[lints]
+workspace = true

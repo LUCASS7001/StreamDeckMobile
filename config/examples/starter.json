@@ -1,0 +1,1188 @@
+{
+  "version": 1,
+  "settings": {
+    "language": "auto",
+    "haptics": true,
+    "clickSound": false,
+    "port": 443,
+    "smartSwitch": true,
+    "homeMode": "desktop"
+  },
+  "activeMode": "desktop",
+  "modes": [
+    {
+      "id": "desktop",
+      "name": "Desktop",
+      "i18n": {
+        "ar": "سطح المكتب"
+      },
+      "accent": "#5EF2B5",
+      "grid": {
+        "cols": 5,
+        "rows": 3
+      },
+      "pages": [
+        {
+          "id": "desktop-p1",
+          "buttons": [
+            {
+              "id": "desktop-k0",
+              "col": 0,
+              "row": 0,
+              "label": "Play / Pause",
+              "i18n": {
+                "ar": "تشغيل"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "play"
+              },
+              "color": null,
+              "action": {
+                "type": "media.key",
+                "key": "playPause"
+              }
+            },
+            {
+              "id": "desktop-k1",
+              "col": 1,
+              "row": 0,
+              "label": "Previous",
+              "i18n": {
+                "ar": "السابق"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "prev"
+              },
+              "color": null,
+              "action": {
+                "type": "media.key",
+                "key": "previous"
+              }
+            },
+            {
+              "id": "desktop-k2",
+              "col": 2,
+              "row": 0,
+              "label": "Next",
+              "i18n": {
+                "ar": "التالي"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "next"
+              },
+              "color": null,
+              "action": {
+                "type": "media.key",
+                "key": "next"
+              }
+            },
+            {
+              "id": "desktop-k3",
+              "col": 3,
+              "row": 0,
+              "label": "Volume −",
+              "i18n": {
+                "ar": "خفض الصوت"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "voldown"
+              },
+              "color": null,
+              "action": {
+                "type": "media.key",
+                "key": "volumeDown"
+              }
+            },
+            {
+              "id": "desktop-k4",
+              "col": 4,
+              "row": 0,
+              "label": "Volume +",
+              "i18n": {
+                "ar": "رفع الصوت"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "volup"
+              },
+              "color": null,
+              "action": {
+                "type": "media.key",
+                "key": "volumeUp"
+              }
+            },
+            {
+              "id": "desktop-k5",
+              "col": 0,
+              "row": 1,
+              "label": "Mic",
+              "i18n": {
+                "ar": "المايك"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "mic"
+              },
+              "color": null,
+              "action": {
+                "type": "audio.mute",
+                "device": "mic"
+              }
+            },
+            {
+              "id": "desktop-k6",
+              "col": 1,
+              "row": 1,
+              "label": "Speakers",
+              "i18n": {
+                "ar": "السماعات"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "spk"
+              },
+              "color": null,
+              "action": {
+                "type": "audio.mute",
+                "device": "speakers"
+              }
+            },
+            {
+              "id": "desktop-k7",
+              "col": 2,
+              "row": 1,
+              "label": "Screenshot",
+              "i18n": {
+                "ar": "لقطة شاشة"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "shot"
+              },
+              "color": null,
+              "action": {
+                "type": "keys.hotkey",
+                "keys": "Win+Shift+S"
+              }
+            },
+            {
+              "id": "desktop-k8",
+              "col": 3,
+              "row": 1,
+              "label": "Show desktop",
+              "i18n": {
+                "ar": "سطح المكتب"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "window"
+              },
+              "color": null,
+              "action": {
+                "type": "keys.hotkey",
+                "keys": "Win+D"
+              }
+            },
+            {
+              "id": "desktop-k9",
+              "col": 4,
+              "row": 1,
+              "label": "Lock",
+              "i18n": {
+                "ar": "قفل"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "lock"
+              },
+              "color": null,
+              "action": {
+                "type": "system.lock"
+              }
+            },
+            {
+              "id": "desktop-k10",
+              "col": 0,
+              "row": 2,
+              "label": "CPU",
+              "i18n": {
+                "ar": "المعالج"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "cpu"
+              },
+              "color": null,
+              "action": {
+                "type": "system.stats",
+                "metric": "cpu"
+              }
+            },
+            {
+              "id": "desktop-k11",
+              "col": 1,
+              "row": 2,
+              "label": "Memory",
+              "i18n": {
+                "ar": "الذاكرة"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "cpu"
+              },
+              "color": null,
+              "action": {
+                "type": "system.stats",
+                "metric": "ram"
+              }
+            },
+            {
+              "id": "desktop-k12",
+              "col": 2,
+              "row": 2,
+              "label": "Now playing",
+              "i18n": {
+                "ar": "يُشغَّل الآن"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "music"
+              },
+              "color": null,
+              "action": {
+                "type": "media.now",
+                "press": "playPause"
+              }
+            },
+            {
+              "id": "desktop-k13",
+              "col": 3,
+              "row": 2,
+              "label": "Downloads",
+              "i18n": {
+                "ar": "التنزيلات"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "download"
+              },
+              "color": null,
+              "action": {
+                "type": "open.path",
+                "path": "%USERPROFILE%\\Downloads"
+              }
+            },
+            {
+              "id": "desktop-k14",
+              "col": 4,
+              "row": 2,
+              "label": "Terminal",
+              "i18n": {
+                "ar": "الطرفية"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "terminal"
+              },
+              "color": null,
+              "action": {
+                "type": "app.open",
+                "target": "wt.exe",
+                "process": "WindowsTerminal.exe"
+              }
+            }
+          ]
+        }
+      ],
+      "folders": []
+    },
+    {
+      "id": "stream",
+      "name": "Stream",
+      "i18n": {
+        "ar": "البث"
+      },
+      "accent": "#FF6B81",
+      "grid": {
+        "cols": 5,
+        "rows": 3
+      },
+      "pages": [
+        {
+          "id": "stream-p1",
+          "buttons": [
+            {
+              "id": "stream-k0",
+              "col": 0,
+              "row": 0,
+              "label": "Starting",
+              "i18n": {
+                "ar": "البداية"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "scene"
+              },
+              "color": null,
+              "action": {
+                "type": "obs.scene",
+                "scene": "Starting Soon",
+                "thumbnail": true
+              }
+            },
+            {
+              "id": "stream-k1",
+              "col": 1,
+              "row": 0,
+              "label": "Main",
+              "i18n": {
+                "ar": "الرئيسي"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "scene"
+              },
+              "color": null,
+              "action": {
+                "type": "obs.scene",
+                "scene": "Main",
+                "thumbnail": true
+              }
+            },
+            {
+              "id": "stream-k2",
+              "col": 2,
+              "row": 0,
+              "label": "BRB",
+              "i18n": {
+                "ar": "سأعود"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "scene"
+              },
+              "color": null,
+              "action": {
+                "type": "obs.scene",
+                "scene": "BRB",
+                "thumbnail": true
+              }
+            },
+            {
+              "id": "stream-k3",
+              "col": 3,
+              "row": 0,
+              "label": "Go live",
+              "i18n": {
+                "ar": "ابدأ البث"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "stream"
+              },
+              "color": null,
+              "action": {
+                "type": "obs.stream"
+              }
+            },
+            {
+              "id": "stream-k4",
+              "col": 4,
+              "row": 0,
+              "label": "Record",
+              "i18n": {
+                "ar": "تسجيل"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "rec"
+              },
+              "color": null,
+              "action": {
+                "type": "obs.record"
+              }
+            },
+            {
+              "id": "stream-k5",
+              "col": 0,
+              "row": 1,
+              "label": "Mic (OBS)",
+              "i18n": {
+                "ar": "مايك OBS"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "mic"
+              },
+              "color": null,
+              "action": {
+                "type": "obs.mute",
+                "input": "Mic/Aux"
+              }
+            },
+            {
+              "id": "stream-k6",
+              "col": 1,
+              "row": 1,
+              "label": "Desktop audio",
+              "i18n": {
+                "ar": "صوت الجهاز"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "spk"
+              },
+              "color": null,
+              "action": {
+                "type": "obs.mute",
+                "input": "Desktop Audio"
+              }
+            },
+            {
+              "id": "stream-k7",
+              "col": 2,
+              "row": 1,
+              "label": "Camera",
+              "i18n": {
+                "ar": "الكاميرا"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "eye"
+              },
+              "color": null,
+              "action": {
+                "type": "obs.source",
+                "source": "Camera"
+              }
+            },
+            {
+              "id": "stream-k8",
+              "col": 3,
+              "row": 1,
+              "label": "Save replay",
+              "i18n": {
+                "ar": "حفظ الإعادة"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "replay"
+              },
+              "color": null,
+              "action": {
+                "type": "obs.replay",
+                "set": "save"
+              }
+            },
+            {
+              "id": "stream-k9",
+              "col": 4,
+              "row": 1,
+              "label": "Studio Mode",
+              "i18n": {
+                "ar": "وضع الاستوديو"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "layers"
+              },
+              "color": null,
+              "action": {
+                "type": "obs.studio"
+              }
+            },
+            {
+              "id": "stream-k10",
+              "col": 0,
+              "row": 2,
+              "label": "Cut",
+              "i18n": {
+                "ar": "انتقال"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "bolt"
+              },
+              "color": null,
+              "action": {
+                "type": "obs.transition",
+                "transition": "Cut"
+              }
+            },
+            {
+              "id": "stream-k11",
+              "col": 1,
+              "row": 2,
+              "label": "Push to talk",
+              "i18n": {
+                "ar": "اضغط للتحدث"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "mic"
+              },
+              "color": null,
+              "action": {
+                "type": "keys.hold",
+                "keys": "F13"
+              }
+            },
+            {
+              "id": "stream-k12",
+              "col": 2,
+              "row": 2,
+              "label": "CPU",
+              "i18n": {
+                "ar": "المعالج"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "cpu"
+              },
+              "color": null,
+              "action": {
+                "type": "system.stats",
+                "metric": "cpu"
+              }
+            },
+            {
+              "id": "stream-k13",
+              "col": 3,
+              "row": 2,
+              "label": "GPU",
+              "i18n": {
+                "ar": "كرت الشاشة"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "cpu"
+              },
+              "color": null,
+              "action": {
+                "type": "system.stats",
+                "metric": "gpu"
+              }
+            }
+          ]
+        }
+      ],
+      "folders": [],
+      "auto": {
+        "enabled": true,
+        "apps": [
+          "obs64.exe"
+        ],
+        "games": false,
+        "trigger": "running"
+      }
+    },
+    {
+      "id": "dev",
+      "name": "Dev",
+      "i18n": {
+        "ar": "البرمجة"
+      },
+      "accent": "#7AA2FF",
+      "grid": {
+        "cols": 5,
+        "rows": 3
+      },
+      "pages": [
+        {
+          "id": "dev-p1",
+          "buttons": [
+            {
+              "id": "dev-k0",
+              "col": 0,
+              "row": 0,
+              "label": "Repo",
+              "i18n": {
+                "ar": "المستودع"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "git"
+              },
+              "color": null,
+              "action": {
+                "type": "dev.git",
+                "path": "%USERPROFILE%\\code\\my-app",
+                "press": "open"
+              }
+            },
+            {
+              "id": "dev-k1",
+              "col": 1,
+              "row": 0,
+              "label": "Dev server",
+              "i18n": {
+                "ar": "خادم التطوير"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "terminal"
+              },
+              "color": null,
+              "action": {
+                "type": "dev.script",
+                "command": "npm run dev",
+                "cwd": "%USERPROFILE%\\code\\my-app",
+                "port": "3000"
+              }
+            },
+            {
+              "id": "dev-k2",
+              "col": 2,
+              "row": 0,
+              "label": "Tests",
+              "i18n": {
+                "ar": "الاختبارات"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "check"
+              },
+              "color": null,
+              "action": {
+                "type": "dev.script",
+                "command": "npm test",
+                "cwd": "%USERPROFILE%\\code\\my-app"
+              }
+            },
+            {
+              "id": "dev-k3",
+              "col": 3,
+              "row": 0,
+              "label": "Build",
+              "i18n": {
+                "ar": "بناء"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "box"
+              },
+              "color": null,
+              "action": {
+                "type": "dev.script",
+                "command": "npm run build",
+                "cwd": "%USERPROFILE%\\code\\my-app"
+              }
+            },
+            {
+              "id": "dev-k4",
+              "col": 4,
+              "row": 0,
+              "label": "Docker",
+              "i18n": {
+                "ar": "دوكر"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "layers"
+              },
+              "color": null,
+              "action": {
+                "type": "dev.docker"
+              }
+            },
+            {
+              "id": "dev-k5",
+              "col": 0,
+              "row": 1,
+              "label": "localhost",
+              "i18n": {
+                "ar": "localhost"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "globe"
+              },
+              "color": null,
+              "action": {
+                "type": "open.url",
+                "url": "http://localhost:3000"
+              }
+            },
+            {
+              "id": "dev-k6",
+              "col": 1,
+              "row": 1,
+              "label": "GitHub",
+              "i18n": {
+                "ar": "GitHub"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "git"
+              },
+              "color": null,
+              "action": {
+                "type": "open.url",
+                "url": "https://github.com"
+              }
+            },
+            {
+              "id": "dev-k7",
+              "col": 2,
+              "row": 1,
+              "label": "Command palette",
+              "i18n": {
+                "ar": "لوحة الأوامر"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "search"
+              },
+              "color": null,
+              "action": {
+                "type": "keys.hotkey",
+                "keys": "Ctrl+Shift+P"
+              }
+            },
+            {
+              "id": "dev-k8",
+              "col": 3,
+              "row": 1,
+              "label": "Terminal",
+              "i18n": {
+                "ar": "الطرفية"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "terminal"
+              },
+              "color": null,
+              "action": {
+                "type": "keys.hotkey",
+                "keys": "Ctrl+`"
+              }
+            },
+            {
+              "id": "dev-k9",
+              "col": 4,
+              "row": 1,
+              "label": "Task Manager",
+              "i18n": {
+                "ar": "مدير المهام"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "cpu"
+              },
+              "color": null,
+              "action": {
+                "type": "keys.hotkey",
+                "keys": "Ctrl+Shift+Escape"
+              }
+            }
+          ]
+        }
+      ],
+      "folders": [],
+      "auto": {
+        "enabled": true,
+        "apps": [
+          "Code.exe",
+          "Cursor.exe"
+        ],
+        "games": false,
+        "trigger": "focus"
+      }
+    },
+    {
+      "id": "gaming",
+      "name": "Gaming",
+      "i18n": {
+        "ar": "الألعاب"
+      },
+      "accent": "#B794FF",
+      "grid": {
+        "cols": 5,
+        "rows": 3
+      },
+      "pages": [
+        {
+          "id": "gaming-p1",
+          "buttons": [
+            {
+              "id": "gaming-k0",
+              "col": 0,
+              "row": 0,
+              "label": "Push to talk",
+              "i18n": {
+                "ar": "اضغط للتحدث"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "mic"
+              },
+              "color": null,
+              "action": {
+                "type": "keys.hold",
+                "keys": "F13"
+              }
+            },
+            {
+              "id": "gaming-k1",
+              "col": 1,
+              "row": 0,
+              "label": "Mic",
+              "i18n": {
+                "ar": "المايك"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "mic"
+              },
+              "color": null,
+              "action": {
+                "type": "audio.mute",
+                "device": "mic"
+              }
+            },
+            {
+              "id": "gaming-k2",
+              "col": 2,
+              "row": 0,
+              "label": "Discord mute",
+              "i18n": {
+                "ar": "كتم ديسكورد"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "micoff"
+              },
+              "color": null,
+              "action": {
+                "type": "keys.hotkey",
+                "keys": "Ctrl+Shift+M"
+              }
+            },
+            {
+              "id": "gaming-k3",
+              "col": 3,
+              "row": 0,
+              "label": "Save clip",
+              "i18n": {
+                "ar": "حفظ مقطع"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "replay"
+              },
+              "color": null,
+              "action": {
+                "type": "keys.hotkey",
+                "keys": "Alt+F10"
+              }
+            },
+            {
+              "id": "gaming-k4",
+              "col": 4,
+              "row": 0,
+              "label": "Game Bar",
+              "i18n": {
+                "ar": "شريط الألعاب"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "pad"
+              },
+              "color": null,
+              "action": {
+                "type": "keys.hotkey",
+                "keys": "Win+G"
+              }
+            },
+            {
+              "id": "gaming-k5",
+              "col": 0,
+              "row": 1,
+              "label": "GPU",
+              "i18n": {
+                "ar": "كرت الشاشة"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "cpu"
+              },
+              "color": null,
+              "action": {
+                "type": "system.stats",
+                "metric": "gpu"
+              }
+            },
+            {
+              "id": "gaming-k6",
+              "col": 1,
+              "row": 1,
+              "label": "GPU temp",
+              "i18n": {
+                "ar": "حرارة الكرت"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "cpu"
+              },
+              "color": null,
+              "action": {
+                "type": "system.stats",
+                "metric": "gputemp"
+              }
+            },
+            {
+              "id": "gaming-k7",
+              "col": 2,
+              "row": 1,
+              "label": "CPU",
+              "i18n": {
+                "ar": "المعالج"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "cpu"
+              },
+              "color": null,
+              "action": {
+                "type": "system.stats",
+                "metric": "cpu"
+              }
+            },
+            {
+              "id": "gaming-k8",
+              "col": 3,
+              "row": 1,
+              "label": "Discord volume",
+              "i18n": {
+                "ar": "صوت ديسكورد"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "headset"
+              },
+              "color": null,
+              "action": {
+                "type": "audio.app",
+                "process": "Discord.exe",
+                "change": "down"
+              }
+            },
+            {
+              "id": "gaming-k9",
+              "col": 4,
+              "row": 1,
+              "label": "Screenshot",
+              "i18n": {
+                "ar": "لقطة"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "shot"
+              },
+              "color": null,
+              "action": {
+                "type": "keys.hotkey",
+                "keys": "Alt+F1"
+              }
+            }
+          ]
+        }
+      ],
+      "folders": [],
+      "auto": {
+        "enabled": true,
+        "apps": [],
+        "games": true,
+        "trigger": "focus"
+      }
+    },
+    {
+      "id": "media",
+      "name": "Media",
+      "i18n": {
+        "ar": "الوسائط"
+      },
+      "accent": "#FFB547",
+      "grid": {
+        "cols": 5,
+        "rows": 3
+      },
+      "pages": [
+        {
+          "id": "media-p1",
+          "buttons": [
+            {
+              "id": "media-k0",
+              "col": 0,
+              "row": 0,
+              "label": "Now playing",
+              "i18n": {
+                "ar": "يُشغَّل الآن"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "music"
+              },
+              "color": null,
+              "action": {
+                "type": "media.now",
+                "press": "playPause"
+              }
+            },
+            {
+              "id": "media-k1",
+              "col": 1,
+              "row": 0,
+              "label": "Previous",
+              "i18n": {
+                "ar": "السابق"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "prev"
+              },
+              "color": null,
+              "action": {
+                "type": "media.key",
+                "key": "previous"
+              }
+            },
+            {
+              "id": "media-k2",
+              "col": 2,
+              "row": 0,
+              "label": "Play / Pause",
+              "i18n": {
+                "ar": "تشغيل"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "play"
+              },
+              "color": null,
+              "action": {
+                "type": "media.key",
+                "key": "playPause"
+              }
+            },
+            {
+              "id": "media-k3",
+              "col": 3,
+              "row": 0,
+              "label": "Next",
+              "i18n": {
+                "ar": "التالي"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "next"
+              },
+              "color": null,
+              "action": {
+                "type": "media.key",
+                "key": "next"
+              }
+            },
+            {
+              "id": "media-k4",
+              "col": 4,
+              "row": 0,
+              "label": "Mute",
+              "i18n": {
+                "ar": "كتم"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "mute"
+              },
+              "color": null,
+              "action": {
+                "type": "media.key",
+                "key": "volumeMute"
+              }
+            },
+            {
+              "id": "media-k5",
+              "col": 0,
+              "row": 1,
+              "label": "Spotify −",
+              "i18n": {
+                "ar": "سبوتيفاي −"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "voldown"
+              },
+              "color": null,
+              "action": {
+                "type": "audio.app",
+                "process": "Spotify.exe",
+                "change": "down"
+              }
+            },
+            {
+              "id": "media-k6",
+              "col": 1,
+              "row": 1,
+              "label": "Spotify +",
+              "i18n": {
+                "ar": "سبوتيفاي +"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "volup"
+              },
+              "color": null,
+              "action": {
+                "type": "audio.app",
+                "process": "Spotify.exe",
+                "change": "up"
+              }
+            },
+            {
+              "id": "media-k7",
+              "col": 2,
+              "row": 1,
+              "label": "Volume −",
+              "i18n": {
+                "ar": "خفض الصوت"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "voldown"
+              },
+              "color": null,
+              "action": {
+                "type": "media.key",
+                "key": "volumeDown"
+              }
+            },
+            {
+              "id": "media-k8",
+              "col": 3,
+              "row": 1,
+              "label": "Volume +",
+              "i18n": {
+                "ar": "رفع الصوت"
+              },
+              "icon": {
+                "kind": "builtin",
+                "name": "volup"
+              },
+              "color": null,
+              "action": {
+                "type": "media.key",
+                "key": "volumeUp"
+              }
+            }
+          ]
+        }
+      ],
+      "folders": []
+    }
+  ]
+}

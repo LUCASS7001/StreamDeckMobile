@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  windows:
+    name: Windows · fmt, clippy, tests, front ends
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            apps/phone/package-lock.json
+            apps/desktop/package-lock.json
+
+      - name: Install front-end dependencies
+        run: |
+          npm ci --prefix apps/phone
+          npm ci --prefix apps/desktop
+
+      # The server embeds the phone app and the desktop crate needs the editor's build,
+      # so both front ends are built before any Rust step.
+      - name: Build phone app
+        run: npm --prefix apps/phone run build
+      - name: Build desktop front end
+        run: npm --prefix apps/desktop run build
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+
+      - name: rustfmt
+        run: cargo fmt --all --check
+      - name: clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: tests
+        run: cargo test --workspace --locked
+
+  portable:
+    name: Linux · portable crates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      # The config model, protocol and Tailscale client have no Windows code; keep them building
+      # elsewhere so other platforms stay within reach.
+      - name: tests
+        run: cargo test --locked -p sdm-core -p sdm-tailscale

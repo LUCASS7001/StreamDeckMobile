@@ -1,0 +1,10 @@
+# Build output (Rust builds go to CARGO_TARGET_DIR outside OneDrive; this is the fallback)
+target/
+out/
+node_modules/
+apps/*/dist/
+apps/desktop/src-tauri/gen/
+*.log
+.DS_Store
+Thumbs.db
+apps/desktop/src-tauri/tauri.release.json

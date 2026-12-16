@@ -1,0 +1,91 @@
+/*
+ * Stream Deck Mobile design tokens — "Obsidian Mint".
+ * The single source of colour, space, radius, depth, type and motion for the phone deck
+ * and the PC app. Never hard-code these values in components: reference a token.
+ */
+:root {
+  /* ── Colour ─────────────────────────────────────────────── */
+  --c-bg: #000000;
+  --c-surface-1: #0a0c0b;     /* key face bottom, panels */
+  --c-surface-2: #151917;     /* key face top, raised */
+  --c-surface-3: #1d2220;     /* hover / selected chips */
+  --c-line: rgba(255, 255, 255, 0.07);
+  --c-line-strong: rgba(255, 255, 255, 0.12);
+  --c-highlight: rgba(255, 255, 255, 0.07);  /* top edge light on raised surfaces */
+
+  --c-text: #f2f5f3;
+  --c-text-2: #c9d1cd;        /* key labels, secondary */
+  --c-text-3: #8a938f;        /* tertiary, inactive tabs (4.9:1 on black) */
+
+  --c-mint: #5ef2b5;
+  --c-mint-soft: rgba(94, 242, 181, 0.08);
+  --c-mint-line: rgba(94, 242, 181, 0.25);
+  --c-mint-text: #cff8e6;
+  --c-danger: #ff5468;
+  --c-warning: #ffb547;
+  --c-success: #5ef2b5;
+
+  /* Mode accents */
+  --c-mode-desktop: #5ef2b5;
+  --c-mode-stream: #ff6b81;
+  --c-mode-dev: #7aa2ff;
+  --c-mode-gaming: #b794ff;
+  --c-mode-media: #ffb547;
+
+  /* ── Space: 4px base, 8px rhythm ────────────────────────── */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+
+  /* ── Radius ─────────────────────────────────────────────── */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-key: 18px;
+  --r-lg: 24px;
+  --r-pill: 999px;
+
+  /* ── Depth ──────────────────────────────────────────────── */
+  --shadow-key: 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 18px rgba(0, 0, 0, 0.6);
+  --shadow-key-pressed: 0 0 0 rgba(0, 0, 0, 0);
+  --shadow-float: 0 24px 60px rgba(0, 0, 0, 0.7), 0 2px 0 rgba(255, 255, 255, 0.05) inset;
+  --glass-bg: rgba(18, 22, 20, 0.72);
+  --glass-blur: blur(20px) saturate(140%);
+  --border-key: 1.5px;
+
+  /* ── Type ───────────────────────────────────────────────── */
+  --font-latin: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Inter Variable", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", monospace;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 28px;
+  --fs-3xl: 36px;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --lh-tight: 1.15;
+  --lh-body: 1.45;
+  --tracking-tight: -0.01em;
+
+  /* ── Motion ─────────────────────────────────────────────── */
+  --dur-instant: 60ms;
+  --dur-fast: 140ms;
+  --dur-base: 240ms;
+  --dur-slow: 420ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Overwritten at runtime with a physically simulated spring (linear() easing). */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-spring: 520ms;
+  --glow-period: 7s;
+  --float-period: 5.5s;
+}

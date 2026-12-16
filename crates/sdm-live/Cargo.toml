@@ -1,0 +1,21 @@
+[package]
+name = "sdm-live"
+description = "Stream Deck Mobile: live keys (system stats, now playing, git, Docker, scripts and dev servers)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+sdm-core.workspace = true
+sdm-actions.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+sysinfo = { version = "0.40", default-features = false, features = ["system"] }
+
+[target.'cfg(windows)'.dependencies]
+windows.workspace = true
+nvml-wrapper = "0.13"
+
+[lints]
+workspace = true

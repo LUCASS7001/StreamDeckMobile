@@ -1,0 +1,665 @@
+/* Stream Deck Mobile — phone deck. Obsidian Mint. All values come from tokens.css.
+   Only transform and opacity animate. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+html {
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-latin);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+html[lang="ar"] {
+  font-family: var(--font-arabic);
+}
+
+body {
+  overflow: hidden;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+/* Battery: freeze every idle animation while the app is hidden or the screen is off. */
+html.paused *,
+html.paused *::before,
+html.paused *::after {
+  animation-play-state: paused !important;
+}
+
+/* ── Screen shell ──────────────────────────────────────────────────────────────────── */
+.screen {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: max(var(--s-3), env(safe-area-inset-top)) max(var(--s-4), env(safe-area-inset-right))
+    max(var(--s-2), env(safe-area-inset-bottom)) max(var(--s-4), env(safe-area-inset-left));
+}
+
+/* ── Top bar ───────────────────────────────────────────────────────────────────────── */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  min-height: 36px;
+  flex: none;
+}
+
+.modes {
+  display: flex;
+  gap: var(--s-1);
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+}
+.modes::-webkit-scrollbar {
+  display: none;
+}
+
+.mode {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex: none;
+  min-height: 36px;
+  padding: 0 var(--s-4);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--c-text-3);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.mode::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px var(--c-line);
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-spring) var(--ease-spring);
+}
+.mode[aria-selected="true"] {
+  color: var(--c-text);
+}
+.mode[aria-selected="true"]::before {
+  opacity: 1;
+  transform: scale(1);
+}
+.mode-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  opacity: 0;
+  transform: scale(0);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-spring) var(--ease-spring);
+}
+.mode[aria-selected="true"] .mode-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+.mode:focus-visible {
+  outline: 2px solid var(--c-mint);
+  outline-offset: 2px;
+}
+
+/* Connection pill */
+.pill {
+  --tone: var(--c-mint);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex: none;
+  height: 30px;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-pill);
+  background: var(--c-mint-soft);
+  box-shadow: inset 0 0 0 1px var(--c-mint-line);
+  color: var(--c-mint-text);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+}
+.pill[data-state="connecting"],
+.pill[data-state="reconnecting"] {
+  --tone: var(--c-warning);
+  background: rgba(255, 181, 71, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 181, 71, 0.28);
+  color: #ffe2b5;
+}
+.pill[data-state="offline"] {
+  --tone: var(--c-danger);
+  background: rgba(255, 84, 104, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 84, 104, 0.3);
+  color: #ffc7ce;
+}
+.pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tone);
+  box-shadow: 0 0 10px var(--tone);
+  animation: blink 2.4s ease-in-out infinite;
+}
+.pill[data-state="reconnecting"] .pill-dot,
+.pill[data-state="connecting"] .pill-dot {
+  animation-duration: 0.9s;
+}
+.pill-ms {
+  color: var(--c-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Deck & pages ──────────────────────────────────────────────────────────────────── */
+.deck {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.strip {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+.page {
+  flex: 0 0 100%;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  gap: 10px;
+  padding: 2px 2px 10px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Stage: the page strip plus an optional open folder on top of it. */
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.stage > .strip {
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-spring) var(--ease-spring);
+}
+.stage.folder-open > .strip {
+  opacity: 0.06;
+  transform: scale(0.96);
+}
+@keyframes folder-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+.folder {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  animation: folder-in 460ms var(--ease-spring) both;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.folder-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex: none;
+  min-height: 32px;
+}
+.folder-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  height: 32px;
+  padding: 0 var(--s-3) 0 var(--s-2);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px var(--c-line-strong);
+  color: var(--c-text);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  transition: transform var(--dur-spring) var(--ease-spring);
+}
+.folder-back:active {
+  transform: scale(0.94);
+  transition-duration: var(--dur-instant);
+}
+.folder-back .glyph {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+}
+[dir="rtl"] .folder-back .glyph {
+  transform: scaleX(-1);
+}
+.folder-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+.folder-icon img,
+.folder-icon .glyph {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  color: var(--accent);
+}
+.folder-title {
+  overflow: hidden;
+  color: var(--c-text-2);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.folder-page {
+  flex: 1;
+}
+.dots.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+
+.dots {
+  flex: none;
+  transition: opacity var(--dur-base) var(--ease-out);
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3);
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: transform var(--dur-spring) var(--ease-spring);
+}
+.dot[aria-selected="true"] {
+  background: var(--accent);
+  transform: scaleX(2.4);
+}
+
+/* ── Empty / skeleton / notices ────────────────────────────────────────────────────── */
+.empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  text-align: center;
+  color: var(--c-text-2);
+}
+.empty h2 {
+  color: var(--c-text);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+}
+.empty p {
+  max-width: 420px;
+  color: var(--c-text-3);
+}
+.empty-icon {
+  width: 36px;
+  height: 36px;
+  margin-bottom: var(--s-2);
+  color: var(--accent);
+  opacity: 0.8;
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+.sk {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--c-surface-1);
+  box-shadow: inset 0 0 0 1px var(--c-line);
+}
+.sk::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  transform: translateX(-100%);
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+.sk-tab {
+  height: 30px;
+  border-radius: var(--r-pill);
+}
+.sk-grid {
+  flex: 1;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+.sk-key {
+  border-radius: var(--r-key);
+}
+.sk-key:nth-child(3n)::after {
+  animation-delay: 0.2s;
+}
+.sk-key:nth-child(3n + 1)::after {
+  animation-delay: 0.4s;
+}
+.sk-caption {
+  flex: none;
+  color: var(--c-text-3);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+.sk-caption strong {
+  color: var(--c-text-2);
+  font-weight: var(--fw-medium);
+}
+
+.notice-screen {
+  align-items: center;
+}
+.notice-top {
+  align-self: flex-end;
+}
+.notice {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3);
+  max-width: 520px;
+  text-align: center;
+}
+.notice h1 {
+  color: var(--c-text);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-tight);
+}
+.notice p {
+  color: var(--c-text-3);
+}
+.notice[data-tone="mint"] {
+  --tone: var(--c-mint);
+}
+.notice[data-tone="danger"] {
+  --tone: var(--c-danger);
+}
+.notice[data-tone="warning"] {
+  --tone: var(--c-warning);
+}
+
+@keyframes halo {
+  from {
+    opacity: 0.55;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+.halo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: var(--s-2);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, var(--c-surface-3), var(--c-surface-1));
+  box-shadow: inset 0 1px 0 var(--c-highlight), 0 0 0 1px var(--c-line), 0 0 40px -10px var(--tone);
+  color: var(--tone);
+}
+.halo i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--tone);
+  animation: halo 2.4s var(--ease-out) infinite;
+}
+.halo i + i {
+  animation-delay: 1.2s;
+}
+.halo-icon {
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 0 8px var(--tone));
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  height: 32px;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-pill);
+  background: var(--c-surface-1);
+  box-shadow: inset 0 0 0 1px var(--c-line);
+  color: var(--c-text-3);
+  font-size: var(--fs-sm);
+}
+.chip b {
+  color: var(--c-text);
+  font-weight: var(--fw-medium);
+}
+.chip .glyph {
+  width: 14px;
+  height: 14px;
+  color: var(--c-mint);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--s-5);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--c-mint);
+  color: #00140c;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+  transition: transform var(--dur-spring) var(--ease-spring);
+}
+.btn:active {
+  transform: scale(0.96);
+  transition-duration: var(--dur-instant);
+}
+.btn-ghost {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--c-line-strong);
+  color: var(--c-text-2);
+}
+
+/* ── Overlays ──────────────────────────────────────────────────────────────────────── */
+@keyframes turn {
+  0%,
+  30% {
+    transform: rotate(0);
+  }
+  60%,
+  100% {
+    transform: rotate(-90deg);
+  }
+}
+.rotate {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-4);
+  background: var(--c-bg);
+  color: var(--c-text-2);
+  font-size: var(--fs-lg);
+}
+.rotate-icon {
+  width: 48px;
+  height: 48px;
+  color: var(--c-mint);
+  animation: turn 2.2s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+.install {
+  position: fixed;
+  bottom: max(var(--s-3), env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  max-width: min(640px, calc(100vw - 32px));
+  padding: var(--s-2) var(--s-2) var(--s-2) var(--s-4);
+  border-radius: var(--r-lg);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-float), inset 0 0 0 1px var(--c-line-strong);
+  animation: slide-up var(--dur-spring-soft, 640ms) var(--ease-spring-soft, var(--ease-spring)) both;
+}
+.install div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.install strong {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+}
+.install span {
+  color: var(--c-text-3);
+  font-size: var(--fs-sm);
+}
+
+.toast-slot {
+  position: fixed;
+  bottom: max(var(--s-6), env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 45;
+  pointer-events: none;
+}
+.toast {
+  max-width: min(560px, calc(100vw - 48px));
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-pill);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-float), inset 0 0 0 1px rgba(255, 84, 104, 0.35);
+  color: var(--c-text);
+  font-size: var(--fs-md);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: slide-up var(--dur-spring) var(--ease-spring) both;
+}
+
+/* ── Reduced motion ───────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .sweep,
+  .float,
+  .light,
+  .halo i,
+  .sk::after,
+  .folder,
+  .pill-dot,
+  .rotate-icon,
+  .key.on .face::after {
+    animation: none;
+  }
+  .key.on .face::after {
+    opacity: 0.45;
+  }
+  .key-body,
+  .key.down .key-body {
+    transition-duration: 0ms;
+  }
+}

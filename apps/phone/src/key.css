@@ -1,0 +1,640 @@
+/* The mechanical key, shared by the phone deck and the PC editor preview.
+   Only transform and opacity animate. */
+
+@keyframes spin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotateX(0) rotateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px) rotateX(9deg) rotateY(-11deg);
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.07;
+    transform: translate(-50%, -60%) scale(0.92);
+  }
+  50% {
+    opacity: 0.16;
+    transform: translate(-50%, -60%) scale(1.06);
+  }
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes flash {
+  from {
+    opacity: var(--flash-from, 0.2);
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.key {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--c);
+  cursor: pointer;
+  outline: none;
+  isolation: isolate;
+  touch-action: pan-x;
+  container-type: size;
+}
+
+/* Layered drop shadow: collapses (opacity) as the key sinks. */
+.key-shadow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--r-key);
+  box-shadow: var(--shadow-key);
+  transition: opacity var(--dur-spring) var(--ease-out);
+}
+.key.down .key-shadow {
+  opacity: 0.12;
+  transition-duration: var(--dur-instant);
+}
+
+.key-body {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: var(--r-key);
+  transform: translateZ(0);
+  transition: transform var(--dur-spring) var(--ease-spring);
+  will-change: transform;
+}
+.key.down .key-body {
+  transform: translateY(2px) scale(0.95);
+  transition: transform var(--dur-instant) var(--ease-out);
+}
+/* Outer halo: flares on press, then settles. */
+.key-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 26px -2px var(--c);
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out);
+  pointer-events: none;
+}
+.key.down .key-body::after {
+  opacity: 0.55;
+  transition-duration: var(--dur-instant);
+}
+.key.on .key-body::after {
+  opacity: 0.35;
+}
+
+/* Gradient border with a light travelling around it. */
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+}
+.sweep {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 220%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: conic-gradient(from 0deg, transparent 0 62%, var(--c) 80%, transparent 92%);
+  opacity: 0.7;
+  animation: spin var(--glow-period) linear infinite;
+  animation-delay: var(--glow-delay, 0s);
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+.key.down .sweep,
+.key.on .sweep {
+  opacity: 1;
+}
+.key.on .sweep {
+  animation-duration: 2.6s;
+}
+
+.face {
+  position: absolute;
+  inset: var(--border-key);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 8cqh, 10px);
+  overflow: hidden;
+  border-radius: calc(var(--r-key) - var(--border-key));
+  background: linear-gradient(180deg, var(--c-surface-2), var(--c-surface-1));
+  box-shadow: inset 0 1px 0 var(--c-highlight);
+  perspective: 420px;
+}
+/* Active toggles: soft inner glow that breathes. */
+.face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 24px var(--c);
+  opacity: 0;
+  pointer-events: none;
+}
+.key.on .face::after {
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.light {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--c), transparent);
+  opacity: 0.1;
+  transform: translate(-50%, -60%);
+  animation: breathe 4.8s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+  pointer-events: none;
+}
+
+.float {
+  position: relative;
+  display: flex;
+  transform-style: preserve-3d;
+  animation: float var(--float-period) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+.react {
+  display: flex;
+}
+
+.glyph {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.glyph-key {
+  width: clamp(18px, 30cqh, 34px);
+  height: clamp(18px, 30cqh, 34px);
+  /* Depth: a contact shadow below and the key's own light around the logo. */
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.7))
+    drop-shadow(0 0 7px color-mix(in srgb, var(--c) 45%, transparent));
+}
+.emoji {
+  font-size: clamp(18px, 30cqh, 34px);
+  line-height: 1;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
+}
+.img-icon {
+  width: clamp(24px, 40cqh, 48px);
+  height: clamp(24px, 40cqh, 48px);
+  object-fit: contain;
+  /* Same depth as the built-in glyphs: contact shadow + the key's own light around it. */
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.7))
+    drop-shadow(0 0 8px color-mix(in srgb, var(--c) 35%, transparent));
+}
+
+.label {
+  position: relative;
+  max-width: 88%;
+  overflow: hidden;
+  color: var(--c-text-2);
+  font-size: clamp(10px, 13cqh, var(--fs-sm));
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Short keys (a phone in a browser tab, big grids): smaller icons so the label still fits.
+   The label only goes on keys too short for any text. */
+@container (max-height: 58px) {
+  .face {
+    gap: 1px;
+  }
+  .glyph-key {
+    width: 17px;
+    height: 17px;
+  }
+  .emoji {
+    font-size: 17px;
+  }
+  .img-icon {
+    width: 20px;
+    height: 20px;
+  }
+  .label {
+    font-size: 10px;
+  }
+}
+@container (max-height: 38px) {
+  .label {
+    display: none;
+  }
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--c) 0%, transparent 68%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--c);
+  opacity: 0;
+  pointer-events: none;
+}
+.key.ok .flash {
+  --flash-from: 0.16;
+  animation: flash 520ms var(--ease-out);
+}
+.key.err .flash {
+  --flash-from: 0.3;
+  background: var(--c-danger);
+  animation: flash 700ms var(--ease-out);
+}
+
+.badge {
+  position: absolute;
+  top: 7px;
+  inset-inline-end: 7px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--c-success);
+  color: #00140c;
+  font-size: 12px;
+  animation: pop var(--dur-spring) var(--ease-spring) both;
+}
+.badge.bad {
+  background: var(--c-danger);
+  color: #fff;
+}
+.badge .glyph {
+  stroke-width: 2.8;
+}
+
+.key:focus-visible .ring {
+  box-shadow: inset 0 0 0 2px var(--c-mint);
+}
+
+/* Long-press preview */
+.peek {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-float), inset 0 0 0 1px var(--c-line-strong);
+  color: var(--c-text);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: rise var(--dur-spring-soft, 640ms) var(--ease-spring-soft, var(--ease-spring)) both;
+}
+.peek .glyph {
+  width: 22px;
+  height: 22px;
+  color: var(--c);
+}
+
+
+/* Folder keys: a second card peeks out behind the key, like a stack. It lives inside
+   the key body so it enters, sinks and springs with the key. */
+.key.is-folder .key-body::before {
+  content: "";
+  position: absolute;
+  inset: 6px 8px -5px;
+  z-index: -1;
+  border-radius: var(--r-key);
+  background: linear-gradient(180deg, var(--c-surface-2), var(--c-surface-1));
+  box-shadow: inset 0 0 0 1px var(--c-line), 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Keys with a long-press panel: three small dots in the top corner (the Running badge
+   owns the other one). */
+.panel-mark {
+  position: absolute;
+  top: clamp(6px, 9cqh, 10px);
+  inset-inline-start: clamp(7px, 9cqh, 11px);
+  display: flex;
+  gap: 2.5px;
+  pointer-events: none;
+}
+.panel-mark i {
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: var(--c);
+  opacity: 0.65;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sweep,
+  .float,
+  .light,
+  .key.on .face::after {
+    animation: none;
+  }
+  .key.on .face::after {
+    opacity: 0.45;
+  }
+  .key-body,
+  .key.down .key-body {
+    transition-duration: 0ms;
+  }
+}
+
+/* ── live keys ─────────────────────────────────────────────────────────────────────── */
+
+/* The value a live key shows (CPU %, stream time, branch...). Tabular figures so numbers
+   do not jitter as they tick. */
+.live-text {
+  position: relative;
+  max-width: 90%;
+  overflow: hidden;
+  color: var(--c-text);
+  font-size: clamp(11px, 17cqh, var(--fs-lg, 18px));
+  font-weight: var(--fw-semibold, 600);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-tight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.live-sub {
+  position: relative;
+  max-width: 88%;
+  margin-top: calc(clamp(4px, 8cqh, 10px) * -0.6);
+  overflow: hidden;
+  color: var(--c-text-3, var(--c-text-2));
+  font-size: clamp(9px, 10.5cqh, var(--fs-xs, 11px));
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-tight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@container (max-height: 58px) {
+  .live-sub {
+    display: none;
+  }
+}
+/* With a value to show, the icon steps back a little. */
+.key.is-live:has(.live-text) .glyph-key,
+.key.is-live:has(.live-text) .img-icon,
+.key.is-live:has(.live-text) .emoji {
+  scale: 0.8;
+}
+
+.live-badge {
+  --tone: var(--c);
+  position: absolute;
+  top: clamp(4px, 7cqh, 8px);
+  inset-inline-end: clamp(4px, 7cqh, 8px);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 18%, rgba(0, 0, 0, 0.55));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 45%, transparent);
+  color: color-mix(in srgb, var(--tone) 75%, white);
+  font-size: clamp(8px, 9cqh, 10px);
+  font-weight: var(--fw-semibold, 600);
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.live-badge i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+.live-badge[data-tone="ok"] {
+  --tone: #5ef2b5;
+}
+.live-badge[data-tone="warn"] {
+  --tone: #ffb547;
+}
+.live-badge[data-tone="bad"],
+.live-badge[data-tone="live"] {
+  --tone: #ff5468;
+}
+.live-badge[data-tone="info"] {
+  --tone: #7aa2ff;
+}
+/* On air / recording / holding: the dot pulses. */
+.live-badge[data-tone="live"] i {
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+/* Progress along the bottom edge: drawn with scaleX so it only ever animates transform. */
+.live-bar {
+  position: absolute;
+  inset-inline: 10%;
+  bottom: clamp(3px, 5cqh, 6px);
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.live-bar span {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--c);
+  box-shadow: 0 0 6px var(--c);
+  transform: scaleX(var(--progress));
+  transform-origin: left;
+  transition: transform 0.9s linear;
+}
+[dir="rtl"] .live-bar span {
+  transform-origin: right;
+}
+
+/* ── sound meter (OBS mic, desktop audio) ─────────────────────────────────────────────
+   A bar along the bottom that fills green → amber → red with the sound, like OBS's mixer,
+   and a soft light behind the icon that breathes with it. Levels arrive ~20 times a second;
+   short transitions smooth them out. Only opacity, transform and a tiny clip change. */
+.meter {
+  position: absolute;
+  inset-inline: 10%;
+  bottom: clamp(3px, 5cqh, 6px);
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.meter span {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #5ef2b5 0%, #5ef2b5 62%, #ffb547 82%, #ff5468 100%);
+  box-shadow: 0 0 8px rgba(94, 242, 181, 0.45);
+  clip-path: inset(0 calc((1 - var(--level, 0)) * 100%) 0 0 round 2px);
+  transition: clip-path 90ms linear;
+}
+[dir="rtl"] .meter span {
+  background: linear-gradient(270deg, #5ef2b5 0%, #5ef2b5 62%, #ffb547 82%, #ff5468 100%);
+  clip-path: inset(0 0 0 calc((1 - var(--level, 0)) * 100%) round 2px);
+}
+.sound-glow {
+  position: absolute;
+  inset: 18% 28% 30%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 55%, transparent), transparent);
+  opacity: calc(var(--level, 0) * 0.9);
+  transform: scale(calc(0.85 + var(--level, 0) * 0.35));
+  transition: opacity 120ms linear, transform 120ms linear;
+  pointer-events: none;
+}
+/* Muted: the meter dims and the glow goes out. */
+.key.has-meter.active .meter span {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+.key.has-meter.active .sound-glow {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .meter span,
+  .sound-glow {
+    transition: none;
+  }
+}
+
+/* Active live keys (app running, scene on air, container up): a steady glow in the key's
+   own colour, calmer than a toggled-on key. */
+.key.active .face::after {
+  opacity: 0.55;
+}
+.key.active .light {
+  opacity: 0.22;
+}
+
+/* ── tiles (game covers, OBS scene thumbnails) ─────────────────────────────────────── */
+
+.tile-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Slow Ken Burns drift so a page of covers feels alive without moving fast. */
+  animation: kenburns 18s ease-in-out infinite alternate;
+  animation-delay: var(--float-delay, 0s);
+  pointer-events: none;
+}
+.key.is-tile .face {
+  justify-content: flex-end;
+  padding-bottom: clamp(5px, 9cqh, 10px);
+}
+/* Darken the bottom so the label stays readable on any artwork. */
+.key.is-tile .face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.78));
+  pointer-events: none;
+}
+.key.is-tile .float,
+.key.is-tile .light {
+  display: none;
+}
+.key.is-tile .label {
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+.key.is-tile .live-text,
+.key.is-tile .live-sub {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+@keyframes kenburns {
+  from {
+    transform: scale(1.04) translate(0, 0);
+  }
+  to {
+    transform: scale(1.14) translate(-2%, -3%);
+  }
+}
+
+.key.holding .face::after {
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-img,
+  .live-badge[data-tone="live"] i {
+    animation: none;
+  }
+  .live-bar span {
+    transition: none;
+  }
+}

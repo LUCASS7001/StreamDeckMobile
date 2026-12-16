@@ -1,0 +1,23 @@
+[package]
+name = "sdm-obs"
+description = "Stream Deck Mobile: OBS Studio control over obs-websocket v5 (scenes, stream, record, sources, audio)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+sdm-core.workspace = true
+sdm-actions.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+futures-util.workspace = true
+dirs.workspace = true
+tokio-tungstenite = "0.29"
+sha2 = "0.11"
+base64 = "0.22"
+
+[lints]
+workspace = true
