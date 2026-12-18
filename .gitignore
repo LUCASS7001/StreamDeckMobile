@@ -8,3 +8,12 @@ apps/desktop/src-tauri/gen/
 .DS_Store
 Thumbs.db
 apps/desktop/src-tauri/tauri.release.json
+
+# Secrets: never commit these (signing keys, certificates, local env)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
