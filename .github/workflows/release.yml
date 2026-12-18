@@ -1,6 +1,6 @@
 name: Release
 
-# Push a tag like v0.2.0 to build the Windows installers and publish a draft release.
+# Push a tag like v0.2.0 to build the Windows installers and publish the release.
 on:
   push:
     tags: ["v*"]
@@ -82,6 +82,11 @@ jobs:
           args: --config src-tauri/tauri.release.json
           tagName: ${{ github.ref_name }}
           releaseName: Stream Deck Mobile ${{ github.ref_name }}
-          releaseBody: See CHANGELOG.md for what changed. Download the `-setup.exe` file below.
-          releaseDraft: true
+          releaseBody: |
+            Download the file ending in **`x64-setup.exe`** below and run it, then follow the setup steps in the [README](https://github.com/${{ github.repository }}#readme).
+
+            What changed: [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/${{ github.ref_name }}/CHANGELOG.md).
+
+            The installers are not code-signed yet, so Windows SmartScreen may warn on first install: choose **More info → Run anyway**.
+          releaseDraft: false
           includeUpdaterJson: true
