@@ -16,7 +16,7 @@ members = [
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
-repository = "https://github.com/OWNER/stream-deck-mobile"
+repository = "https://github.com/LUCASS7001/StreamDeckMobile"
 
 [workspace.dependencies]
 sdm-core = { path = "crates/sdm-core" }

@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/OWNER/stream-deck-mobile/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/OWNER/stream-deck-mobile/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://github.com/OWNER/stream-deck-mobile/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/OWNER/stream-deck-mobile?color=5EF2B5&label=download"></a>
+  <a href="https://github.com/LUCASS7001/StreamDeckMobile/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/LUCASS7001/StreamDeckMobile/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/LUCASS7001/StreamDeckMobile/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/LUCASS7001/StreamDeckMobile?color=5EF2B5&label=download"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-5EF2B5"></a>
 </p>
 
@@ -46,7 +46,7 @@ You need a Windows 10/11 PC and an Android phone. Both must be on the same [Tail
 
 1. **Install Tailscale** on the PC and on the phone, and sign in to the same account on both. Use Tailscale **1.104.4 or newer**: older versions have known security issues and the app warns about them.
 2. **Turn on HTTPS for your tailnet.** In the [Tailscale admin console → DNS](https://login.tailscale.com/admin/dns), make sure **MagicDNS** is on and click **Enable HTTPS**. The phone app needs a real certificate to work fullscreen and offline.
-3. **Install Stream Deck Mobile on the PC** from the [latest release](https://github.com/OWNER/stream-deck-mobile/releases/latest) and start it. It scans your PC, builds a first deck from the apps and games it finds, and shows a QR code.
+3. **Install Stream Deck Mobile on the PC** from the [latest release](https://github.com/LUCASS7001/StreamDeckMobile/releases/latest) and start it. It scans your PC, builds a first deck from the apps and games it finds, and shows a QR code.
 4. **On the phone, scan the QR code** (or type the address shown, like `https://your-pc.your-tailnet.ts.net`). Chrome opens the deck.
 5. **Approve the phone on the PC.** A request pops up in the app; approve it once and the phone stays trusted.
 6. **Add it to your home screen.** In Chrome's menu choose **Install app** (or **Add to Home screen**). From then on it opens fullscreen in landscape with no browser bar, and keeps the screen on while you use it.

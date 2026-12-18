@@ -31,5 +31,5 @@ First public version.
 ### Fixed
 - The phone no longer drops its connection every few seconds: the server now accepts the phone's fractional ping timestamps.
 
-[Unreleased]: https://github.com/OWNER/stream-deck-mobile/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/OWNER/stream-deck-mobile/releases/tag/v0.1.0
+[Unreleased]: https://github.com/LUCASS7001/StreamDeckMobile/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/LUCASS7001/StreamDeckMobile/releases/tag/v0.1.0
